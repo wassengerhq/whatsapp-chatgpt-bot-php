@@ -1,0 +1,53 @@
+# Dependencies
+/vendor/
+composer.phar
+composer.lock
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# PHP specific
+*.log
+*.cache
+/storage/logs/
+/storage/framework/cache/
+/storage/framework/sessions/
+/storage/framework/testing/
+/storage/framework/views/
+
+# Build artifacts
+/build/
+/dist/
+
+# Testing
+/coverage/
+/.phpunit.result.cache
+phpunit.xml
+
+# Temporary files
+*.tmp
+*.temp
+/tmp/
+
+# Application specific
+/config/secrets/
+/public/uploads/
+/var/
