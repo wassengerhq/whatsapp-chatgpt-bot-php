@@ -23,16 +23,6 @@ This PHP implementation provides a complete ChatGPT-powered AI chatbot that:
 ## Contents
 
 - [Features](#features)
-- [Architecture](#architecture)
-- [Testing](#testing)
-  - [Configuration Test](#configuration-test)
-  - [API Connection Test](#api-connection-test)
-  - [Webhook Test](#webhook-test)
-  - [Manual Testing](#manual-testing)
-- [Development](#development)
-  - [Project Structure](#project-structure)
-  - [Key Classes](#key-classes)
-  - [Customization](#customization)
 - [Quick Start](#quick-start)
 - [Requirements](#requirements)
 - [Configuration](#configuration)
@@ -49,7 +39,16 @@ This PHP implementation provides a complete ChatGPT-powered AI chatbot that:
     - [Deploy on Vercel](#deploy-on-vercel)
     - [Deploy on PlanetScale + Netlify](#deploy-on-planetscale--netlify)
     - [General Production Checklist](#general-production-checklist)
-- [Project Structure](#project-structure-1)
+- [Architecture](#architecture)
+- [Testing](#testing)
+  - [Configuration Test](#configuration-test)
+  - [API Connection Test](#api-connection-test)
+  - [Webhook Test](#webhook-test)
+  - [Manual Testing](#manual-testing)
+- [Development](#development)
+  - [Project Structure](#project-structure-1)
+  - [Key Classes](#key-classes)
+  - [Customization](#customization)
 - [Customization](#customization-1)
   - [Bot Instructions](#bot-instructions)
   - [Function Calling](#function-calling)
@@ -67,128 +66,6 @@ This PHP implementation provides a complete ChatGPT-powered AI chatbot that:
 - [Resources](#resources)
 - [Contributing](#contributing)
 - [License](#license)
-
-## Architecture
-
-The PHP implementation follows a modern, object-oriented architecture:
-
-```
-src/
-├── Api/                  # API clients
-│   ├── OpenAIClient.php     # OpenAI API integration
-│   └── WassengerClient.php  # Wassenger API integration
-├── Bot/                  # Core bot logic
-│   ├── ChatBot.php          # Main bot processing
-│   └── FunctionHandler.php  # Function calling system
-├── Config/               # Configuration management
-│   └── BotConfig.php        # Centralized configuration
-├── Http/                 # HTTP layer
-│   ├── Router.php           # Request routing
-│   └── WebhookHandler.php   # Webhook processing
-├── Storage/              # Data storage
-│   └── MemoryStore.php      # In-memory caching
-└── Utils/                # Utilities
-    ├── AppLogger.php        # Logging system
-    └── NgrokTunnel.php      # Development tunneling
-```
-
-## Testing
-
-The project includes several test utilities to validate your setup:
-
-### Configuration Test
-```bash
-php tests/config-test.php
-```
-Validates that all configuration files load correctly and dependencies are installed.
-
-### API Connection Test
-```bash
-php tests/api-test.php
-```
-Tests connectivity to Wassenger and OpenAI APIs with your configured keys.
-
-### Webhook Test
-```bash
-php tests/webhook-test.php
-```
-Simulates a webhook request to test the message processing pipeline.
-
-### Manual Testing
-You can also test individual components:
-
-```bash
-# Test basic setup
-php -r "require 'vendor/autoload.php'; echo 'PHP setup OK';"
-
-# Check API keys
-php -r "require 'vendor/autoload.php'; use Dotenv\Dotenv; Dotenv::createImmutable(__DIR__)->load(); echo 'API Key: ' . (\$_ENV['API_KEY'] ?? 'not set');"
-```
-
-## Development
-
-### Project Structure
-
-```
-chatgpt-php/
-├── public/
-│   └── index.php           # Main entry point
-├── src/
-│   ├── Api/               # API integrations
-│   ├── Bot/               # Core bot logic
-│   ├── Config/            # Configuration
-│   ├── Http/              # HTTP handling
-│   ├── Storage/           # Data storage
-│   └── Utils/             # Utility classes
-├── tests/                 # Test utilities
-├── vendor/                # Composer dependencies
-├── .env.example          # Environment template
-├── composer.json         # PHP dependencies
-└── README.md
-```
-
-### Key Classes
-
-- **`ChatBot`** - Main bot processing logic
-- **`OpenAIClient`** - OpenAI API integration with chat, audio, and image support
-- **`WassengerClient`** - Wassenger API integration for WhatsApp messaging
-- **`Router`** - HTTP request routing and webhook handling
-- **`BotConfig`** - Centralized configuration management
-- **`MemoryStore`** - In-memory caching and conversation state management
-
-### Customization
-
-#### Bot Instructions
-Edit the AI behavior in `src/Config/BotConfig.php`:
-
-```php
-public const BOT_INSTRUCTIONS = 'You are a helpful assistant...';
-```
-
-#### Function Calling
-Add custom functions in `src/Bot/FunctionHandler.php`:
-
-```php
-public function getBusinessHours(): array {
-    return [
-        'monday' => '9:00 AM - 6:00 PM',
-        'tuesday' => '9:00 AM - 6:00 PM',
-        // ... more days
-    ];
-}
-```
-
-#### Rate Limits
-Adjust limits in `src/Config/BotConfig.php`:
-
-```php
-public const LIMITS = [
-    'maxInputCharacters' => 1000,
-    'maxOutputTokens' => 1000,
-    'chatHistoryLimit' => 20,
-    // ... more limits
-];
-```
 
 ## Quick Start
 
@@ -266,6 +143,7 @@ PORT=8080
 NODE_ENV=development
 LOG_LEVEL=info
 ```
+
 ```bash
 # Required: Wassenger API key - See instructions below
 # Get it here: https://app.wassenger.com/developers/apikeys
@@ -540,6 +418,129 @@ After deploying to any platform:
 4. **Test with a real WhatsApp message** to ensure end-to-end functionality
 
 5. **Set up monitoring** and alerts for your production environment
+
+
+## Architecture
+
+The PHP implementation follows a modern, object-oriented architecture:
+
+```
+src/
+├── Api/                  # API clients
+│   ├── OpenAIClient.php     # OpenAI API integration
+│   └── WassengerClient.php  # Wassenger API integration
+├── Bot/                  # Core bot logic
+│   ├── ChatBot.php          # Main bot processing
+│   └── FunctionHandler.php  # Function calling system
+├── Config/               # Configuration management
+│   └── BotConfig.php        # Centralized configuration
+├── Http/                 # HTTP layer
+│   ├── Router.php           # Request routing
+│   └── WebhookHandler.php   # Webhook processing
+├── Storage/              # Data storage
+│   └── MemoryStore.php      # In-memory caching
+└── Utils/                # Utilities
+    ├── AppLogger.php        # Logging system
+    └── NgrokTunnel.php      # Development tunneling
+```
+
+## Testing
+
+The project includes several test utilities to validate your setup:
+
+### Configuration Test
+```bash
+php tests/config-test.php
+```
+Validates that all configuration files load correctly and dependencies are installed.
+
+### API Connection Test
+```bash
+php tests/api-test.php
+```
+Tests connectivity to Wassenger and OpenAI APIs with your configured keys.
+
+### Webhook Test
+```bash
+php tests/webhook-test.php
+```
+Simulates a webhook request to test the message processing pipeline.
+
+### Manual Testing
+You can also test individual components:
+
+```bash
+# Test basic setup
+php -r "require 'vendor/autoload.php'; echo 'PHP setup OK';"
+
+# Check API keys
+php -r "require 'vendor/autoload.php'; use Dotenv\Dotenv; Dotenv::createImmutable(__DIR__)->load(); echo 'API Key: ' . (\$_ENV['API_KEY'] ?? 'not set');"
+```
+
+## Development
+
+### Project Structure
+
+```
+chatgpt-php/
+├── public/
+│   └── index.php           # Main entry point
+├── src/
+│   ├── Api/               # API integrations
+│   ├── Bot/               # Core bot logic
+│   ├── Config/            # Configuration
+│   ├── Http/              # HTTP handling
+│   ├── Storage/           # Data storage
+│   └── Utils/             # Utility classes
+├── tests/                 # Test utilities
+├── vendor/                # Composer dependencies
+├── .env.example          # Environment template
+├── composer.json         # PHP dependencies
+└── README.md
+```
+
+### Key Classes
+
+- **`ChatBot`** - Main bot processing logic
+- **`OpenAIClient`** - OpenAI API integration with chat, audio, and image support
+- **`WassengerClient`** - Wassenger API integration for WhatsApp messaging
+- **`Router`** - HTTP request routing and webhook handling
+- **`BotConfig`** - Centralized configuration management
+- **`MemoryStore`** - In-memory caching and conversation state management
+
+### Customization
+
+#### Bot Instructions
+Edit the AI behavior in `src/Config/BotConfig.php`:
+
+```php
+public const BOT_INSTRUCTIONS = 'You are a helpful assistant...';
+```
+
+#### Function Calling
+Add custom functions in `src/Bot/FunctionHandler.php`:
+
+```php
+public function getBusinessHours(): array {
+    return [
+        'monday' => '9:00 AM - 6:00 PM',
+        'tuesday' => '9:00 AM - 6:00 PM',
+        // ... more days
+    ];
+}
+```
+
+#### Rate Limits
+Adjust limits in `src/Config/BotConfig.php`:
+
+```php
+public const LIMITS = [
+    'maxInputCharacters' => 1000,
+    'maxOutputTokens' => 1000,
+    'chatHistoryLimit' => 20,
+    // ... more limits
+];
+```
 
 ## Project Structure
 
