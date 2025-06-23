@@ -4,6 +4,8 @@ A versatile PHP implementation of a WhatsApp AI Chatbot that's easy to customize
 
 This is a complete PHP port of the popular Node.js ChatGPT WhatsApp bot, maintaining full feature parity while following modern PHP best practices.
 
+This PHP implementation is based on the [Node.js WhatsApp ChatGPT Bot](https://github.com/wassengerhq/whatsapp-chatbot-bot), providing full feature parity while following modern PHP best practices. If you prefer to use Node.js, check out the other implementation.
+
 ## Features
 
 This PHP implementation provides a complete ChatGPT-powered AI chatbot that:
