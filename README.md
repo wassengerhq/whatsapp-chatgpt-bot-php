@@ -101,8 +101,8 @@ composer run dev
 # Or directly with PHP
 php public/index.php
 
-# Production mode (set WEBHOOK_URL in .env first)
-NODE_ENV=production php public/index.php
+# Production mode (optionally set WEBHOOK_URL in .env first)
+WEBHOOK_URL=https://my.server.com/webhook php public/index.php
 ```
 
 ## Requirements
@@ -110,9 +110,9 @@ NODE_ENV=production php public/index.php
 - PHP 8.1 or higher
 - Composer package manager
 - [WhatsApp](https://whatsapp.com) Personal or Business number
-- [Wassenger API key](https://app.wassenger.com/developers/apikeys) - Sign up for free
+- [Wassenger API key](https://app.wassenger.com/developers/apikeys) - [Sign up for free](https://wassenger.com/register)
 - [OpenAI API key](https://platform.openai.com/account/api-keys) - Sign up for free
-- [Ngrok](https://ngrok.com) account (for local development) - Sign up for free
+- [Ngrok](https://ngrok.com) account (for local development) - [Sign up for free](https://dashboard.ngrok.com/signup)
 
 ## Configuration
 
@@ -142,7 +142,6 @@ WEBHOOK_URL=https://yourdomain.com/webhook
 
 # Server configuration
 PORT=8080
-NODE_ENV=development
 LOG_LEVEL=info
 ```
 
@@ -162,9 +161,6 @@ DEVICE=1234
 
 # Optional: Webhook URL for production if you run the bot program on a cloud hosted server with a public URL
 WEBHOOK_URL=
-
-# Environment: use production
-NODE_ENV=development
 ```
 
 ## Configuration
@@ -218,7 +214,6 @@ composer run dev
 
 1. Set environment variables on your server:
 ```bash
-export NODE_ENV=production
 export WEBHOOK_URL=https://yourdomain.com/webhook
 export API_KEY=your_wassenger_api_key
 export OPENAI_API_KEY=your_openai_api_key
@@ -241,7 +236,6 @@ For production deployment, you can use various cloud platforms. Here are detaile
 
 2. **Configure environment variables** in Render dashboard:
   ```
-  NODE_ENV=production
   API_KEY=your_wassenger_api_key
   OPENAI_API_KEY=your_openai_api_key
   WEBHOOK_URL=https://your-app-name.onrender.com/webhook
@@ -256,7 +250,7 @@ For production deployment, you can use various cloud platforms. Here are detaile
      buildCommand: composer install --no-dev --optimize-autoloader
      startCommand: php -S 0.0.0.0:$PORT public/index.php
      envVars:
-      - key: NODE_ENV
+      - key: ENV
         value: production
   ```
 
@@ -279,7 +273,6 @@ For production deployment, you can use various cloud platforms. Here are detaile
 
 4. **Configure environment variables**:
   ```bash
-  heroku config:set NODE_ENV=production
   heroku config:set API_KEY=your_wassenger_api_key
   heroku config:set OPENAI_API_KEY=your_openai_api_key
   heroku config:set WEBHOOK_URL=https://your-whatsapp-bot.herokuapp.com/webhook
@@ -300,7 +293,6 @@ For production deployment, you can use various cloud platforms. Here are detaile
 
 2. **Set environment variables** in Railway dashboard:
   ```
-  NODE_ENV=production
   API_KEY=your_wassenger_api_key
   OPENAI_API_KEY=your_openai_api_key
   WEBHOOK_URL=https://your-app.railway.app/webhook
@@ -335,8 +327,6 @@ For production deployment, you can use various cloud platforms. Here are detaile
     instance_count: 1
     instance_size_slug: basic-xxs
     envs:
-    - key: NODE_ENV
-     value: production
     - key: API_KEY
      value: your_wassenger_api_key
      type: SECRET
@@ -369,7 +359,7 @@ For production deployment, you can use various cloud platforms. Here are detaile
      { "src": "/(.*)", "dest": "/public/index.php" }
     ],
     "env": {
-     "NODE_ENV": "production"
+      "ENV": "production"
     }
   }
   ```
@@ -686,9 +676,6 @@ location ~ \.php$ {
 ### Environment Configuration
 
 ```bash
-# Production environment
-NODE_ENV=production
-
 # Set your production webhook URL
 WEBHOOK_URL=https://yourdomain.com/webhook
 
