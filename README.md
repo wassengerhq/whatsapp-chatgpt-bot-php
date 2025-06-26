@@ -1,10 +1,12 @@
 # WhatsApp ChatGPT Multimodal AI Chatbot in PHP 🤖
 
-A versatile PHP implementation of a WhatsApp AI Chatbot that's easy to customize, business-specific, general-purpose ChatGPT-powered and Multimodal that works with [Wassenger WhatsApp API](https://wassenger.com).
+**A versatile PHP implementation of a WhatsApp AI Chatbot that's easy to customize 🎨, business-specific 🏢, general-purpose OpenAI GPT4o-powered 🤖 and Multimodal** 🎭 that works with [Wassenger WhatsApp API](https://wassenger.com) 📱.
 
-This is a complete PHP port of the popular Node.js ChatGPT WhatsApp bot, maintaining full feature parity while following modern PHP best practices.
+**Now supports GPT-4o with text + audio + image input 📝🎵🖼️, audio responses** 🔊, and improved RAG with MCP tools 🛠️ and external functions for external API calls support 🌐
 
 This PHP implementation is based on the [Node.js WhatsApp ChatGPT Bot](https://github.com/wassengerhq/whatsapp-chatbot-bot), providing full feature parity while following modern PHP best practices. If you prefer to use Node.js, check out the other implementation.
+
+🚀 **[Get started for free with Wassenger WhatsApp API](https://wassenger.com/register)** in minutes by connecting your existing WhatsApp number and [obtain your API key](https://app.wassenger.com/apikeys) ✨
 
 ## Features
 
